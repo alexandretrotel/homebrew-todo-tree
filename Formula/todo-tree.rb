@@ -10,34 +10,42 @@ class TodoTree < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/alexandretrotel/todo-tree/releases/download/v1.0.0/todo-tree-aarch64-apple-darwin.tar.gz"
-      sha256 "4d4f34c5b1ba6b70682a1465d1983e07d25bb6a1dff78611e9211caa1c755e05"
+      url "https://github.com/alexandretrotel/todo-tree/releases/download/v1.1.1/todo-tree-aarch64-apple-darwin.tar.gz"
+      sha256 "f0c34719493a5e085085906dca66d50bda832eac10c205284e9395185aef3baa"
     end
 
     on_intel do
-      url "https://github.com/alexandretrotel/todo-tree/releases/download/v1.0.0/todo-tree-x86_64-apple-darwin.tar.gz"
-      sha256 "5a0b452da0a01f379089b423bba5b03a378a58ff2761a31ccbade6b30587df9e"
+      url "https://github.com/alexandretrotel/todo-tree/releases/download/v1.1.1/todo-tree-x86_64-apple-darwin.tar.gz"
+      sha256 "9df8209e80b12cde5cdedf1fe1eb05de1457792f09edf4849c6fd9940694c642"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/alexandretrotel/todo-tree/releases/download/v1.0.0/todo-tree-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "10a6c6a18e1cb55f1627b21e4b7dd67bf6c64e3b0a2430cf98f827094ad5562f"
+      url "https://github.com/alexandretrotel/todo-tree/releases/download/v1.1.1/todo-tree-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "652365c4cb2771f850cd6b90d10626786f1686f70779265dac1af8e986e1d35d"
     end
 
     on_intel do
-      url "https://github.com/alexandretrotel/todo-tree/releases/download/v1.0.0/todo-tree-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "25d379bfd4665081fb97b24d0b13d94c1e0397b2a95d85b0d3c7001670724338"
+      url "https://github.com/alexandretrotel/todo-tree/releases/download/v1.1.1/todo-tree-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "8c61ec17ea5f8eef654d1b4afb43ac7af48001d42745c2b35a7a5bec753c257e"
     end
   end
 
   def install
     bin.install "todo-tree"
     bin.install "tt"
+
+    generate_completions_from_executable(bin/"todo-tree", "completions")
+    generate_completions_from_executable(bin/"tt", "completions", base_name: "tt")
+    (man1/"todo-tree.1").write Utils.safe_popen_read(bin/"todo-tree", "man")
   end
 
   test do
-    system "#{bin}/todo-tree", "--version"
+    assert_match version.to_s, shell_output("#{bin}/todo-tree --version")
+
+    (testpath/"main.rs").write "// TODO: ship it\n"
+    output = shell_output("#{bin}/tt list --json #{testpath}")
+    assert_match "ship it", output
   end
 end

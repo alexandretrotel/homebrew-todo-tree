@@ -1,33 +1,11 @@
 # Homebrew Tap for todo-tree
 
-This is the official Homebrew tap for [todo-tree](https://github.com/alexandretrotel/todo-tree), a CLI tool to find and display TODO-style comments in your codebase.
-
-## Installation
+Homebrew tap for [todo-tree](https://github.com/alexandretrotel/todo-tree), a CLI that finds TODO-style comments in your codebase.
 
 ```bash
-brew tap alexandretrotel/todo-tree
-brew install todo-tree
+brew install alexandretrotel/todo-tree/todo-tree
 ```
 
-## Usage
+This installs both `todo-tree` and its short alias `tt`, along with shell completions (bash, zsh, fish) and a man page.
 
-After installation, you can use either command:
-
-```bash
-todo-tree        # Full command
-tt               # Short alias
-```
-
-## Updating
-
-```bash
-brew update
-brew upgrade todo-tree
-```
-
-## Uninstallation
-
-```bash
-brew uninstall todo-tree
-brew untap alexandretrotel/todo-tree
-```
+Upgrade with `brew upgrade todo-tree`. Uninstall with `brew uninstall todo-tree && brew untap alexandretrotel/todo-tree`.
