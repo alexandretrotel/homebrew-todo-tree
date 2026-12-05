@@ -11,24 +11,24 @@ class TodoTree < Formula
   on_macos do
     on_arm do
       url "https://github.com/alexandretrotel/todo-tree/releases/download/v2.0.0/todo-tree-aarch64-apple-darwin.tar.gz"
-      sha256 "021d8ee300a55401d3a874f13a90936e4aa1a98bcf938d380414dfc59cd6a982"
+      sha256 "25b82eba12815bea05b91cfb8726220223de5b757d2369198081b94f11c6cb84"
     end
 
     on_intel do
       url "https://github.com/alexandretrotel/todo-tree/releases/download/v2.0.0/todo-tree-x86_64-apple-darwin.tar.gz"
-      sha256 "42d1c8c9cb6d8c3d6b9094acdfe7cad59c42996df3c2344c98fe94718dfb6f87"
+      sha256 "bb8aa9d9ffd45cf3822a63d197a1cc025ba0ba567d471b6115ed0cd2b828748f"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/alexandretrotel/todo-tree/releases/download/v2.0.0/todo-tree-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "7fb1751c7e3a5791b55b1262dfaba806e0ec924438eddac977e610e8973dcfd2"
+      sha256 "176339dff9c6929fbebe9707df47b1efb0478af638bd6bc6f3524be960aa4b48"
     end
 
     on_intel do
       url "https://github.com/alexandretrotel/todo-tree/releases/download/v2.0.0/todo-tree-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "e81a62599ac20ba30ead8b3a0f0ac57254335742c3e7367baca50dcf4c8cb4cb"
+      sha256 "4a051ebf42808638467c06d7acd2c5adf02685792498413f54a84dbd4ba5493a"
     end
   end
 
